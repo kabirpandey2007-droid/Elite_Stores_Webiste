@@ -1,0 +1,2243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ELITE STORES STATIONERS — MARKING SHEET · DLF PHASE 1, GURUGRAM</title>
+  <meta name="description" content="Elite Stores Stationers at Arjun Marg, DLF Phase 1, Gurugram. Fine art supplies, handmade paper, Francesco Rubinato quills, Waterman pens, leather diaries & office stationery." />
+
+  <!-- Google Fonts: Martian Mono & DM Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:ital,wght@0,400;0,500;1,400&family=Martian+Mono:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ==========================================================================
+       DESIGN SYSTEM TOKENS (seifrinat.com Marking-Sheet Blueprint)
+       ========================================================================== */
+    :root {
+      --paper: #EBEAE5;
+      --paper-low: #F5F3EE;
+      --ink: #C8271F;
+      --field: #D52D29;
+      --on-field: #EBEAE5;
+      --rule: rgba(213, 45, 41, 0.22);
+      --rule-strong: rgba(200, 39, 31, 0.55);
+
+      /* Active ink variables (shift dynamically inside slide-over sheets) */
+      --sheet-ink: #C8271F;
+      --sheet-field: #D52D29;
+      --sheet-rule: rgba(213, 45, 41, 0.22);
+
+      /* Spacing scale */
+      --sp-xs: 4px;
+      --sp-sm: 7px;
+      --sp-md: 9px;
+      --sp-lg: 18px;
+      --sp-xl: 60px;
+      --gutter: 18px;
+      --section-gap: 144px;
+
+      /* Radii */
+      --r-none: 0px;
+      --r-sm: 5px;
+      --r-md: 9px;
+
+      /* Shadows */
+      --shadow-ink: 6px 8px 0px 0px rgba(213, 45, 41, 0.12);
+      --shadow-cutout: -1.5px 0px 0px 0px #F5F3EE, 1.5px 0px 0px 0px #F5F3EE, 0px -1.5px 0px 0px #F5F3EE, 0px 1.5px 0px 0px #F5F3EE;
+
+      /* Motion */
+      --ease-std: ease;
+      --ease-snap: cubic-bezier(0.3, 1.4, 0.5, 1);
+      --t-fast: 0.2s;
+      --t-mid: 0.35s;
+      --t-slow: 0.55s;
+      --t-ambient: 1.2s;
+
+      --font-display: 'Martian Mono', ui-monospace, SFMono-Regular, monospace;
+      --font-body: 'DM Mono', 'Martian Mono', ui-monospace, monospace;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--font-body);
+      font-size: 13px;
+      line-height: 1.75;
+      -webkit-font-smoothing: antialiased;
+      scroll-behavior: auto; /* handled by Lenis */
+    }
+
+    body {
+      background: var(--paper);
+      color: var(--ink);
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Subtle paper grain overlay */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 90;
+      opacity: 0.032;
+      background-image: radial-gradient(var(--ink) 0.6px, transparent 0.6px);
+      background-size: 6px 6px;
+    }
+
+    ::selection {
+      background: var(--field);
+      color: var(--on-field);
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font: inherit;
+      color: inherit;
+      background: none;
+      border: none;
+      cursor: pointer;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    /* ==========================================================================
+       TYPOGRAPHY HIERARCHY
+       ========================================================================== */
+    .t-code {
+      font-family: var(--font-display);
+      font-size: 10.5px;
+      font-weight: 400;
+      line-height: 1.9;
+      letter-spacing: 0.115em;
+      text-transform: uppercase;
+    }
+
+    .t-display {
+      font-family: var(--font-display);
+      font-size: 21px;
+      font-weight: 400;
+      line-height: 1.9;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .t-section {
+      font-family: var(--font-display);
+      font-size: 14px;
+      font-weight: 400;
+      line-height: 1.8;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+    }
+
+    .t-body {
+      font-family: var(--font-body);
+      font-size: 12.5px;
+      font-weight: 400;
+      line-height: 1.8;
+      letter-spacing: 0.015em;
+    }
+
+    /* ==========================================================================
+       PRE-ENTRY SOUND GATE
+       ========================================================================== */
+    .sound-gate {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      background: var(--paper);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: var(--gutter);
+      transition: opacity var(--t-slow) var(--ease-std), visibility var(--t-slow) var(--ease-std);
+    }
+
+    .sound-gate.is-hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .gate-card {
+      width: 100%;
+      max-width: 520px;
+      background: var(--paper-low);
+      border: 1px solid var(--rule);
+      padding: 26px 18px 18px 18px;
+      box-shadow: var(--shadow-ink);
+    }
+
+    .gate-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--sp-md);
+      margin-top: var(--sp-lg);
+    }
+
+    /* ==========================================================================
+       STICKY HEADER & CHROME
+       ========================================================================== */
+    .top-ticker {
+      border-bottom: 1px solid var(--rule);
+      background: var(--paper-low);
+      padding: 5px var(--gutter);
+      overflow: hidden;
+      white-space: nowrap;
+    }
+
+    .ticker-track {
+      display: inline-flex;
+      gap: 36px;
+      animation: ticker-scroll 34s linear infinite;
+    }
+
+    @keyframes ticker-scroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(235, 234, 229, 0.88);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--rule);
+      transition: background var(--t-fast) var(--ease-std), border-color var(--t-fast) var(--ease-std);
+    }
+
+    .site-header.is-scrolled {
+      background: rgba(245, 243, 238, 0.96);
+      border-bottom-color: var(--rule-strong);
+    }
+
+    .header-inner {
+      max-width: 1352px;
+      margin: 0 auto;
+      padding: 9px var(--gutter);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--sp-lg);
+    }
+
+    .brand-mark {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      white-space: nowrap;
+    }
+
+    .stamp-dot {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      background: var(--field);
+      border-radius: 50%;
+      animation: pulse-ink var(--t-ambient) ease-in-out infinite alternate;
+    }
+
+    @keyframes pulse-ink {
+      from { opacity: 0.45; transform: scale(0.85); }
+      to { opacity: 1; transform: scale(1.1); }
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .nav-link {
+      position: relative;
+      padding: 2px 0;
+      transition: opacity var(--t-fast) var(--ease-std);
+    }
+
+    .nav-link::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 1px;
+      background: var(--field);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform var(--t-fast) var(--ease-snap);
+    }
+
+    .nav-link:hover::after {
+      transform: scaleX(1);
+    }
+
+    .header-controls {
+      display: flex;
+      align-items: center;
+      gap: var(--sp-sm);
+      white-space: nowrap;
+    }
+
+    /* ==========================================================================
+       BUTTONS, CHIPS & STAMPS
+       ========================================================================== */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 7px 12px;
+      border-radius: var(--r-sm);
+      border: 1px solid var(--rule-strong);
+      transition: transform var(--t-fast) var(--ease-snap), background var(--t-fast) var(--ease-std), color var(--t-fast) var(--ease-std), box-shadow var(--t-fast) var(--ease-std);
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+    }
+
+    .btn:active {
+      transform: translateY(1px) scale(0.98);
+    }
+
+    .btn-primary {
+      background: var(--field);
+      color: var(--on-field);
+      border-color: var(--field);
+    }
+
+    .btn-primary:hover {
+      background: var(--ink);
+      border-color: var(--ink);
+      box-shadow: var(--shadow-ink);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--ink);
+    }
+
+    .btn-outline:hover {
+      background: var(--field);
+      color: var(--on-field);
+      border-color: var(--field);
+    }
+
+    .btn-square {
+      border-radius: var(--r-none);
+    }
+
+    .pill-ok {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 7px;
+      border: 1px solid var(--field);
+      color: var(--field);
+      border-radius: var(--r-sm);
+    }
+
+    .pill-filled {
+      background: var(--field);
+      color: var(--on-field);
+      padding: 2px 7px;
+      border-radius: var(--r-sm);
+    }
+
+    /* ==========================================================================
+       MAIN LAYOUT SHELL
+       ========================================================================== */
+    .sheet-container {
+      max-width: 1352px;
+      margin: 0 auto;
+      padding: 0 var(--gutter);
+    }
+
+    .sheet-section {
+      padding-top: var(--section-gap);
+    }
+
+    .sheet-section.is-first {
+      padding-top: 32px;
+    }
+
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: var(--sp-md);
+      padding-bottom: var(--sp-md);
+      border-bottom: 1px solid var(--rule);
+      margin-bottom: 28px;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity var(--t-slow) var(--ease-std), transform var(--t-slow) var(--ease-snap);
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ==========================================================================
+       SHEET 01: DOSSIER HEADER & INTERACTIVE HERO
+       ========================================================================== */
+    .dossier-strip {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      border: 1px solid var(--rule);
+      background: var(--paper-low);
+    }
+
+    .dossier-cell {
+      padding: 9px 12px;
+      border-right: 1px solid var(--rule);
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .dossier-cell:nth-child(6n) {
+      border-right: none;
+    }
+
+    .dossier-label {
+      opacity: 0.68;
+      display: block;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 0.95fr;
+      gap: var(--gutter);
+      margin-top: var(--sp-lg);
+      align-items: start;
+    }
+
+    .hero-card {
+      background: var(--paper-low);
+      border: 1px solid var(--rule);
+      padding: 26px 18px 18px 18px;
+      box-shadow: var(--shadow-ink);
+    }
+
+    .hero-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--sp-sm);
+      margin-bottom: 18px;
+      padding-bottom: 9px;
+      border-bottom: 1px dashed var(--rule);
+    }
+
+    .hero-cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--sp-md);
+      margin-top: 26px;
+    }
+
+    .try-bar {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--sp-md);
+      margin-top: 26px;
+      padding-top: 18px;
+      border-top: 1px solid var(--rule);
+    }
+
+    .try-item {
+      padding: 9px;
+      border: 1px solid var(--rule);
+      background: var(--paper);
+      cursor: pointer;
+      transition: border-color var(--t-fast) var(--ease-std), transform var(--t-fast) var(--ease-snap);
+    }
+
+    .try-item:hover {
+      border-color: var(--field);
+      transform: translateY(-2px);
+    }
+
+    /* Interactive Rub / Stamp Photo Frame */
+    .fig-frame {
+      background: var(--paper-low);
+      border: 1px solid var(--rule);
+      padding: 12px;
+      position: relative;
+    }
+
+    .fig-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 8px;
+      margin-bottom: 10px;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .rub-stage {
+      position: relative;
+      overflow: hidden;
+      border: 1px solid var(--rule);
+      background: var(--paper);
+      aspect-ratio: 4 / 3;
+      cursor: crosshair;
+      user-select: none;
+    }
+
+    .rub-stage img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: filter var(--t-mid) var(--ease-std), transform var(--t-mid) var(--ease-snap);
+    }
+
+    .rub-stage.is-inked img {
+      filter: grayscale(100%) contrast(1.18) sepia(28%) hue-rotate(312deg) saturate(2.3);
+    }
+
+    .rub-stage.is-revealed img {
+      filter: none;
+    }
+
+    .rub-overlay {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      padding: 10px;
+      background: linear-gradient(to top, rgba(200, 39, 31, 0.25), transparent 45%);
+    }
+
+    .stamp-mark {
+      position: absolute;
+      transform: translate(-50%, -50%) rotate(var(--rot, -6deg));
+      background: var(--field);
+      color: var(--on-field);
+      padding: 3px 8px;
+      border: 1.5px solid var(--paper-low);
+      box-shadow: var(--shadow-cutout);
+      pointer-events: none;
+      animation: stamp-pop 0.25s var(--ease-snap) forwards;
+    }
+
+    @keyframes stamp-pop {
+      0% { opacity: 0; transform: translate(-50%, -50%) scale(1.6) rotate(var(--rot, -6deg)); }
+      100% { opacity: 1; transform: translate(-50%, -50%) scale(1) rotate(var(--rot, -6deg)); }
+    }
+
+    .ledger-strip {
+      margin-top: var(--sp-lg);
+      border: 1px solid var(--rule);
+      background: var(--paper-low);
+    }
+
+    .ledger-row {
+      display: grid;
+      grid-template-columns: 140px 1fr auto;
+      gap: var(--sp-lg);
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--rule);
+      align-items: center;
+    }
+
+    .ledger-row:last-child {
+      border-bottom: none;
+    }
+
+    /* ==========================================================================
+       01 — CAPABILITIES / DEPARTMENTS
+       ========================================================================== */
+    .cap-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--gutter);
+    }
+
+    .cap-card {
+      background: var(--paper-low);
+      border: 1px solid var(--rule);
+      padding: 26px 18px 18px 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+      transition: transform var(--t-fast) var(--ease-snap), box-shadow var(--t-fast) var(--ease-std), border-color var(--t-fast) var(--ease-std);
+    }
+
+    .cap-card:hover {
+      border-color: var(--field);
+      box-shadow: var(--shadow-ink);
+      transform: translateY(-2px);
+    }
+
+    /* ==========================================================================
+       03 — SELECTED SHELVES / CATALOGUE + HOVER PREVIEW
+       ========================================================================== */
+    .work-list {
+      border-top: 1px solid var(--rule);
+      position: relative;
+    }
+
+    .work-row {
+      display: grid;
+      grid-template-columns: 72px 1.2fr 1.1fr 140px 90px;
+      gap: var(--sp-lg);
+      align-items: center;
+      padding: 16px 12px;
+      border-bottom: 1px solid var(--rule);
+      cursor: pointer;
+      transition: background var(--t-fast) var(--ease-std), padding-left var(--t-fast) var(--ease-snap);
+    }
+
+    .work-row:hover {
+      background: var(--paper-low);
+      padding-left: 20px;
+    }
+
+    .work-thumb-inline {
+      width: 54px;
+      height: 40px;
+      object-fit: cover;
+      border: 1px solid var(--rule);
+      filter: grayscale(70%) contrast(1.1);
+      transition: filter var(--t-fast) var(--ease-std);
+    }
+
+    .work-row:hover .work-thumb-inline {
+      filter: none;
+    }
+
+    /* Gallery Contact Sheet below list */
+    .fig-gallery {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--gutter);
+      margin-top: 36px;
+    }
+
+    .fig-card {
+      background: var(--paper-low);
+      border: 1px solid var(--rule);
+      padding: 12px;
+      cursor: pointer;
+      transition: transform var(--t-fast) var(--ease-snap), box-shadow var(--t-fast) var(--ease-std);
+    }
+
+    .fig-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-ink);
+      border-color: var(--field);
+    }
+
+    .fig-card-img-wrap {
+      aspect-ratio: 4 / 3;
+      overflow: hidden;
+      border: 1px solid var(--rule);
+      background: var(--paper);
+    }
+
+    .fig-card-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: saturate(0.88) contrast(1.04);
+      transition: transform var(--t-mid) var(--ease-snap), filter var(--t-mid) var(--ease-std);
+    }
+
+    .fig-card:hover .fig-card-img-wrap img {
+      transform: scale(1.04);
+      filter: saturate(1.05);
+    }
+
+    /* ==========================================================================
+       04 — PRESS, RATINGS & RECOGNITION
+       ========================================================================== */
+    .press-table {
+      border: 1px solid var(--rule);
+      background: var(--paper-low);
+    }
+
+    .press-row {
+      display: grid;
+      grid-template-columns: 160px 1.2fr 1.6fr 120px;
+      gap: var(--sp-lg);
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--rule);
+      align-items: center;
+    }
+
+    .press-row:last-child {
+      border-bottom: none;
+    }
+
+    /* ==========================================================================
+       05 — ABOUT & STORE SPEC + 06 — PROCESS METER
+       ========================================================================== */
+    .split-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: var(--gutter);
+    }
+
+    .terminal-card {
+      background: var(--paper-low);
+      border: 1px solid var(--rule);
+      padding: 26px 18px 18px 18px;
+      box-shadow: var(--shadow-ink);
+    }
+
+    .process-wrap {
+      margin-top: 32px;
+      border: 1px solid var(--rule);
+      background: var(--paper-low);
+      padding: 26px 18px 18px 18px;
+    }
+
+    .meter-track {
+      height: 10px;
+      border: 1px solid var(--rule-strong);
+      background: var(--paper);
+      margin: 14px 0 22px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .meter-fill {
+      height: 100%;
+      width: 25%;
+      background: var(--field);
+      transition: width var(--t-mid) var(--ease-snap);
+    }
+
+    .process-steps {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--sp-md);
+    }
+
+    .process-step {
+      text-align: left;
+      padding: 12px;
+      border: 1px solid var(--rule);
+      background: var(--paper);
+      transition: border-color var(--t-fast) var(--ease-std), background var(--t-fast) var(--ease-std);
+    }
+
+    .process-step.is-active {
+      border-color: var(--field);
+      background: var(--paper-low);
+      box-shadow: var(--shadow-ink);
+    }
+
+    /* ==========================================================================
+       08 — LABEL GUN MINI-GAME (FORM ESS-QC-003)
+       ========================================================================== */
+    .qc-box {
+      border: 1px solid var(--rule-strong);
+      background: var(--paper-low);
+      padding: 26px 18px 18px 18px;
+      box-shadow: var(--shadow-ink);
+    }
+
+    .qc-hud {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--sp-md);
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .qc-arena {
+      margin-top: 18px;
+      height: 290px;
+      border: 1px dashed var(--rule-strong);
+      background: var(--paper);
+      position: relative;
+      overflow: hidden;
+      cursor: crosshair;
+    }
+
+    .qc-target {
+      position: absolute;
+      padding: 8px 12px;
+      border: 1.5px solid var(--field);
+      background: var(--paper-low);
+      color: var(--ink);
+      border-radius: var(--r-sm);
+      box-shadow: var(--shadow-ink);
+      transform: translate(-50%, -50%);
+      transition: transform 0.15s var(--ease-snap);
+    }
+
+    .qc-target:hover {
+      transform: translate(-50%, -50%) scale(1.06);
+    }
+
+    .qc-ticket {
+      margin-top: 18px;
+      padding: 16px;
+      border: 1px solid var(--field);
+      background: var(--paper);
+      display: none;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: var(--sp-lg);
+    }
+
+    .qc-ticket.is-shown {
+      display: flex;
+    }
+
+    /* ==========================================================================
+       09 — ORDER FORM & ESS PRESS RECEIPT GENERATOR
+       ========================================================================== */
+    .order-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: var(--gutter);
+    }
+
+    .order-card, .press-card {
+      background: var(--paper-low);
+      border: 1px solid var(--rule);
+      padding: 26px 18px 18px 18px;
+      box-shadow: var(--shadow-ink);
+    }
+
+    .pill-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--sp-sm);
+      margin: 10px 0 18px;
+    }
+
+    .choice-pill {
+      padding: 6px 11px;
+      border: 1px solid var(--rule-strong);
+      border-radius: var(--r-sm);
+      transition: all var(--t-fast) var(--ease-snap);
+    }
+
+    .choice-pill.is-selected {
+      background: var(--field);
+      color: var(--on-field);
+      border-color: var(--field);
+    }
+
+    .sheet-input {
+      width: 100%;
+      background: var(--paper);
+      border: 1px solid var(--rule-strong);
+      border-radius: var(--r-none);
+      padding: 10px 12px;
+      color: var(--ink);
+      font-family: var(--font-body);
+      font-size: 12.5px;
+      margin-bottom: 12px;
+      outline: none;
+    }
+
+    .sheet-input:focus {
+      border-color: var(--field);
+      background: var(--paper-low);
+    }
+
+    .receipt-preview {
+      border: 1px dashed var(--rule-strong);
+      background: var(--paper);
+      padding: 18px;
+      margin-top: 14px;
+    }
+
+    .receipt-barcode {
+      display: flex;
+      gap: 2px;
+      height: 28px;
+      margin: 14px 0;
+      align-items: stretch;
+    }
+
+    .receipt-bar {
+      background: var(--ink);
+      flex: 1;
+    }
+
+    /* ==========================================================================
+       SLIDE-OVER CASE SHEET DRAWER (Per-Project Ink Shift)
+       ========================================================================== */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 150;
+      background: rgba(35, 25, 24, 0.36);
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity var(--t-mid) var(--ease-std), visibility var(--t-mid) var(--ease-std);
+    }
+
+    .drawer-backdrop.is-open {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .sheet-drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 160;
+      width: min(680px, 100vw);
+      background: var(--paper-low);
+      color: var(--sheet-ink);
+      border-left: 2px solid var(--sheet-field);
+      overflow-y: auto;
+      padding: 24px 20px 36px;
+      transform: translateX(100%);
+      transition: transform var(--t-mid) var(--ease-snap);
+    }
+
+    .sheet-drawer.is-open {
+      transform: translateX(0);
+    }
+
+    .drawer-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--sheet-rule);
+      margin-bottom: 18px;
+    }
+
+    .drawer-metrics {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      border: 1px solid var(--sheet-rule);
+      margin: 18px 0;
+    }
+
+    .drawer-metric-cell {
+      padding: 12px;
+      border-right: 1px solid var(--sheet-rule);
+    }
+
+    .drawer-metric-cell:last-child {
+      border-right: none;
+    }
+
+    .drawer-img {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+      border: 1px solid var(--sheet-rule);
+      margin: 14px 0;
+    }
+
+    .drawer-nav {
+      display: flex;
+      justify-content: space-between;
+      gap: var(--sp-md);
+      margin-top: 28px;
+      padding-top: 16px;
+      border-top: 1px solid var(--sheet-rule);
+    }
+
+    /* ==========================================================================
+       FOOTER
+       ========================================================================== */
+    .site-footer {
+      margin-top: var(--section-gap);
+      border-top: 1px solid var(--rule-strong);
+      background: var(--paper-low);
+      padding: 42px 0 28px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--gutter);
+    }
+
+    .footer-col h4 {
+      margin-bottom: 12px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .footer-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .footer-bottom {
+      margin-top: 36px;
+      padding-top: 16px;
+      border-top: 1px solid var(--rule);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--sp-md);
+    }
+
+    /* ==========================================================================
+       RESPONSIVE BREAKPOINTS (900px, 780px, 600px, 380px)
+       ========================================================================== */
+    @media (max-width: 900px) {
+      .sheet-section { padding-top: 96px; }
+      .dossier-strip { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .hero-grid, .split-grid, .order-grid { grid-template-columns: 1fr; }
+      .cap-grid, .fig-gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .work-row { grid-template-columns: 56px 1fr 1fr 80px; }
+      .work-row .work-brands { display: none; }
+      .press-row { grid-template-columns: 120px 1fr 90px; }
+      .press-row .press-note { display: none; }
+      .footer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 640px) {
+      .nav-links { display: none; }
+      .try-bar, .process-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 600px) {
+      .sheet-section { padding-top: 72px; }
+      .t-display { font-size: 16.5px; line-height: 1.7; }
+      .dossier-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .cap-grid, .fig-gallery, .footer-grid { grid-template-columns: 1fr; }
+      .work-row { grid-template-columns: 44px 1fr auto; gap: 10px; }
+      .work-row .work-thumb-inline { display: none; }
+      .ledger-row { grid-template-columns: 1fr; gap: 4px; }
+      .drawer-metrics { grid-template-columns: 1fr; }
+      .drawer-metric-cell { border-right: none; border-bottom: 1px solid var(--sheet-rule); }
+    }
+
+    @media (max-width: 380px) {
+      .try-bar, .process-steps { grid-template-columns: 1fr; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- PRE-ENTRY SOUND GATE -->
+  <div class="sound-gate" id="soundGate" role="dialog" aria-label="Sheet audio preference">
+    <div class="gate-card">
+      <div class="t-code" style="opacity:0.7;">FORM ESS-GATE-001 · ARJUN MARG, DLF PH-1</div>
+      <h2 class="t-display" style="margin-top:8px;">THIS STATIONERY SHEET PRINTS WITH SOUND</h2>
+      <p class="t-body" style="margin-top:10px;">
+        Elite Stores Stationers — Gurugram's creative supply &amp; fine-writing archive. Enable mechanical stamp &amp; label-gun audio, or browse silently.
+      </p>
+      <div class="gate-actions">
+        <button class="btn btn-primary t-code" id="enterSoundBtn">▸ ENTER WITH SOUND</button>
+        <button class="btn btn-outline t-code" id="enterSilentBtn">WITHOUT SOUND</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ANNOUNCEMENT BAR -->
+  <div class="top-ticker t-code" aria-hidden="true">
+    <div class="ticker-track">
+      <span>ELITE STORES STATIONERS · C-104 &amp; C-105, THE SHOPPING MALL, ARJUN MARG, DLF PHASE 1, GURUGRAM</span>
+      <span>HANDMADE PAPER FROM ₹30 · FRANCESCO RUBINATO ITALIAN QUILLS · WATERMAN · CASIO AUTHORIZED</span>
+      <span>OPEN MON–SUN 10:30–20:30 (TUE 11:15–20:00) · +91 96256 14919 / +91 98112 35976</span>
+      <span>ELITE STORES STATIONERS · C-104 &amp; C-105, THE SHOPPING MALL, ARJUN MARG, DLF PHASE 1, GURUGRAM</span>
+      <span>HANDMADE PAPER FROM ₹30 · FRANCESCO RUBINATO ITALIAN QUILLS · WATERMAN · CASIO AUTHORIZED</span>
+    </div>
+  </div>
+
+  <!-- STICKY HEADER -->
+  <header class="site-header" id="siteHeader">
+    <div class="header-inner">
+      <a href="#top" class="brand-mark t-code">
+        <span class="stamp-dot"></span>
+        <span>ELITE STORES · DLF-01</span>
+      </a>
+
+      <nav class="nav-links t-code" aria-label="Sheet sections">
+        <a href="#departments" class="nav-link">01 DEPT</a>
+        <a href="#catalogue" class="nav-link">03 SHELVES</a>
+        <a href="#press" class="nav-link">04 PRESS</a>
+        <a href="#about" class="nav-link">05 STORE</a>
+        <a href="#label-gun" class="nav-link">08 TAG GUN</a>
+        <a href="#order" class="nav-link">✦ RECEIPT</a>
+      </nav>
+
+      <div class="header-controls t-code">
+        <span class="pill-ok" id="inkCounter">INK 00%</span>
+        <button class="btn btn-outline" id="soundToggleBtn" style="padding:4px 9px;">SOUND OFF</button>
+        <a href="#order" class="btn btn-primary" style="padding:4px 10px;">ORDER →</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="sheet-container" id="top">
+
+    <!-- =====================================================================
+         SHEET 01: DOSSIER STRIP & HERO
+         ===================================================================== -->
+    <section class="sheet-section is-first">
+      <div class="dossier-strip t-code reveal">
+        <div class="dossier-cell">
+          <span class="dossier-label">REF</span>
+          <strong>ESS-GGN-122002</strong>
+        </div>
+        <div class="dossier-cell">
+          <span class="dossier-label">STORE</span>
+          <strong>ELITE STORES STATIONERS</strong>
+        </div>
+        <div class="dossier-cell">
+          <span class="dossier-label">RATING</span>
+          <strong>4.3 ★ (405+ REVIEWS)</strong>
+        </div>
+        <div class="dossier-cell">
+          <span class="dossier-label">GST REG</span>
+          <strong>06AHIPG3040P1ZA</strong>
+        </div>
+        <div class="dossier-cell">
+          <span class="dossier-label">NEAR METRO</span>
+          <strong>SIKANDARPUR · DLF PH-1</strong>
+        </div>
+        <div class="dossier-cell">
+          <span class="dossier-label">STATUS</span>
+          <span class="pill-filled">OPEN · OK</span>
+        </div>
+      </div>
+
+      <div class="hero-grid">
+        <div class="hero-card reveal">
+          <div class="hero-meta-row t-code">
+            <span>SHEET 00 · STORE SPECIMEN</span>
+            <span>C-104 &amp; C-105 · ARJUN MARG</span>
+          </div>
+
+          <h1 class="t-display">
+            GURUGRAM'S ONE-STOP ARCHIVE FOR FINE ART SUPPLIES, COLLECTIBLE PENS, HANDMADE PAPER &amp; STUDIO STATIONERY.
+          </h1>
+
+          <p class="t-body" style="margin-top:16px;">
+            Tucked inside The Shopping Mall on Arjun Marg, DLF City Phase 1, Elite Stores Stationers stocks neatly organized aisles of acrylic paints, easels, stretched canvases, Italian feather quills, leather diaries, and everyday desk essentials under one roof.
+          </p>
+
+          <div class="hero-cta-row t-code">
+            <a href="#catalogue" class="btn btn-primary">BROWSE 06 SHELVES ↓</a>
+            <a href="#order" class="btn btn-outline">PRINT YOUR SLIP ✦</a>
+            <a href="tel:+919625614919" class="btn btn-outline">CALL +91 96256 14919 ↗</a>
+          </div>
+
+          <div class="try-bar t-code">
+            <button class="try-item" onclick="document.getElementById('rubStage').click()">
+              <div>[01] RUB / TAP</div>
+              <div style="opacity:0.7;">REVEAL INK PHOTO</div>
+            </button>
+            <button class="try-item" onclick="document.getElementById('label-gun').scrollIntoView()">
+              <div>[02] TAG GUN</div>
+              <div style="opacity:0.7;">15S QC CHALLENGE</div>
+            </button>
+            <button class="try-item" onclick="openDrawer(0)">
+              <div>[03] OPEN SHEET</div>
+              <div style="opacity:0.7;">SHIFT INK PALETTE</div>
+            </button>
+            <button class="try-item" onclick="document.getElementById('press-card').scrollIntoView()">
+              <div>[04] PRINT QC</div>
+              <div style="opacity:0.7;">SAVE PNG RECEIPT</div>
+            </button>
+          </div>
+        </div>
+
+        <!-- INTERACTIVE STOREFRONT FRAME -->
+        <div class="fig-frame reveal">
+          <div class="fig-header t-code">
+            <span>FIG. 00 — SECTOR 26A FLAGSHIP</span>
+            <span id="rubStatus">INKED · TAP TO STAMP / REVEAL</span>
+          </div>
+          <div class="rub-stage is-inked" id="rubStage" title="Tap or drag to stamp price tags & reveal full color">
+            <img
+              src="https://lh3.googleusercontent.com/f8rVAK7BNPbOzrWDwHkUu_4RMkVN1b-wUcCNFqSbLB9E343uG1JKgLP-LE30EaI-1olQa3wjt98mmz_BtjPr4Yw9gvjGkbjcUpG9ylKs1Q=w1600-rw"
+              alt="Elite Stores Stationers storefront and stocked shelves in Sector 26A, DLF Phase 1, Gurugram"
+              onerror="this.src='https://imgstaticcontent.lbb.in/lbbnew/wp-content/uploads/sites/1/2016/07/050716_elite.jpg';"
+            />
+            <div class="rub-overlay t-code">
+              <span class="pill-filled">TAP TO STAMP · DOUBLE-TAP COLOR</span>
+              <span class="pill-filled" id="stampCountBadge">0 STAMPS</span>
+            </div>
+          </div>
+
+          <div class="ledger-strip t-code">
+            <div class="ledger-row">
+              <span>MON, WED–SUN</span>
+              <span>10:30 AM – 8:30 PM</span>
+              <span class="pill-ok">WALK-IN</span>
+            </div>
+            <div class="ledger-row">
+              <span>TUESDAY</span>
+              <span>11:15 AM – 8:00 PM</span>
+              <span class="pill-ok">OPEN</span>
+            </div>
+            <div class="ledger-row">
+              <span>FACILITIES</span>
+              <span>AC · PARKING · CARDS &amp; UPI</span>
+              <span>DLF PH-1</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         01 — DEPARTMENTS & CAPABILITIES
+         ===================================================================== -->
+    <section class="sheet-section" id="departments">
+      <div class="section-head reveal">
+        <div>
+          <div class="t-code" style="opacity:0.7;">SECTION 01 · INVENTORY ARCHITECTURE</div>
+          <h2 class="t-section">WHAT WE STOCK UNDER ONE ROOF</h2>
+        </div>
+        <div class="t-code">6 SHEETS · HANDMADE ₹30+ · RETAIL &amp; BULK</div>
+      </div>
+
+      <div class="cap-grid">
+        <article class="cap-card reveal">
+          <div>
+            <div class="t-code" style="opacity:0.7;">[01] FINE ART &amp; STUDIO</div>
+            <h3 class="t-section" style="margin-top:8px;">PAINTS, EASELS &amp; CANVASES</h3>
+            <p class="t-body" style="margin-top:10px;">
+              Rows of acrylics, watercolors, artist brushes, wooden easels, stretched canvases in multiple sizes, and pottery sculpting tools for hobbyists and working artists.
+            </p>
+          </div>
+          <button class="btn btn-outline t-code" onclick="openDrawer(0)">SEEN IN SHEET 03.01 ↗</button>
+        </article>
+
+        <article class="cap-card reveal">
+          <div>
+            <div class="t-code" style="opacity:0.7;">[02] FINE WRITING</div>
+            <h3 class="t-section" style="margin-top:8px;">QUILLS, FOUNTAIN &amp; GIFT PENS</h3>
+            <p class="t-body" style="margin-top:10px;">
+              Traditional Francesco Rubinato feather quill &amp; ink sets from Italy alongside Waterman pens, metallic ballpoints, and calligraphy nib sets.
+            </p>
+          </div>
+          <button class="btn btn-outline t-code" onclick="openDrawer(1)">SEEN IN SHEET 03.02 ↗</button>
+        </article>
+
+        <article class="cap-card reveal">
+          <div>
+            <div class="t-code" style="opacity:0.7;">[03] PAPER &amp; BINDING</div>
+            <h3 class="t-section" style="margin-top:8px;">HANDMADE SHEETS &amp; DIARIES</h3>
+            <p class="t-body" style="margin-top:10px;">
+              Artisan handmade paper starting at ₹30, plush leather-bound journals, ivory card sheets, A4/A5 notebooks, and textured craft stocks.
+            </p>
+          </div>
+          <button class="btn btn-outline t-code" onclick="openDrawer(2)">SEEN IN SHEET 03.03 ↗</button>
+        </article>
+
+        <article class="cap-card reveal">
+          <div>
+            <div class="t-code" style="opacity:0.7;">[04] OFFICE &amp; ARCHIVAL</div>
+            <h3 class="t-section" style="margin-top:8px;">REGISTERS, FILES &amp; FOAM</h3>
+            <p class="t-body" style="margin-top:10px;">
+              Account books, attendance registers, whiteboards, printed &amp; coloured envelopes, copier reams, Casio calculators, and expanded PU foam sheets.
+            </p>
+          </div>
+          <button class="btn btn-outline t-code" onclick="openDrawer(3)">SEEN IN SHEET 03.04 ↗</button>
+        </article>
+
+        <article class="cap-card reveal">
+          <div>
+            <div class="t-code" style="opacity:0.7;">[05] CRAFT &amp; SCHOOL</div>
+            <h3 class="t-section" style="margin-top:8px;">DIY, ADHESIVES &amp; HOLIDAY KITS</h3>
+            <p class="t-body" style="margin-top:10px;">
+              Specialty surface glues, Cricut tools, therapy colouring books, puzzle games, school supplies, flash cards, and creative gift packs.
+            </p>
+          </div>
+          <button class="btn btn-outline t-code" onclick="openDrawer(4)">SEEN IN SHEET 03.05 ↗</button>
+        </article>
+
+        <article class="cap-card reveal">
+          <div>
+            <div class="t-code" style="opacity:0.7;">[06] BRAND ROSTER</div>
+            <h3 class="t-section" style="margin-top:8px;">20+ TRUSTED GLOBAL &amp; INDIAN MAKERS</h3>
+            <p class="t-body" style="margin-top:10px;">
+              Faber-Castell, Staedtler, Waterman, Casio, Maped, Kangaro, Kores, Avery Dennison, Tesa, Oddy, Classmate, WorldOne, Sanrio &amp; Abro.
+            </p>
+          </div>
+          <button class="btn btn-outline t-code" onclick="openDrawer(5)">SEEN IN SHEET 03.06 ↗</button>
+        </article>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         03 — SELECTED SHELVES / CATALOGUE + REAL PHOTO CONTACT SHEET
+         ===================================================================== -->
+    <section class="sheet-section" id="catalogue">
+      <div class="section-head reveal">
+        <div>
+          <div class="t-code" style="opacity:0.7;">SECTION 03 · CLICK ANY ROW TO OPEN DOSSIER</div>
+          <h2 class="t-section">SELECTED SHELVES &amp; PHOTO ARCHIVE</h2>
+        </div>
+        <div class="t-code" id="viewedCounter">VIEWED 00/06 SHEETS · INK SHIFT ENABLED</div>
+      </div>
+
+      <div class="work-list reveal" id="workList">
+        <!-- Populated by JS -->
+      </div>
+
+      <!-- Real Google & Editorial Photography Contact Sheet -->
+      <div class="fig-gallery" id="figGallery">
+        <!-- Populated by JS -->
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         04 — PRESS, REVIEWS & RECOGNITION
+         ===================================================================== -->
+    <section class="sheet-section" id="press">
+      <div class="section-head reveal">
+        <div>
+          <div class="t-code" style="opacity:0.7;">SECTION 04 · VERIFIED CITATIONS &amp; REVIEWS</div>
+          <h2 class="t-section">PRESS FEATURES &amp; NEIGHBORHOOD TRUST</h2>
+        </div>
+        <div class="t-code">4.3★ GOOGLE · 405+ JUSTDIAL RATINGS</div>
+      </div>
+
+      <div class="press-table reveal">
+        <div class="press-row t-code" style="opacity:0.65; background:var(--paper);">
+          <span>SOURCE</span>
+          <span>RECOGNITION</span>
+          <span class="press-note">EXCERPT</span>
+          <span>REF</span>
+        </div>
+        <div class="press-row">
+          <span class="t-code">LBB DELHI NCR</span>
+          <span class="t-code">FEATURED ×3 GUIDES</span>
+          <span class="t-body press-note">"Every artist's dream, with hand-made paper starting at INR 30, rows of paints, easels and leather diaries."</span>
+          <span class="pill-ok t-code">DLF PH-1</span>
+        </div>
+        <div class="press-row">
+          <span class="t-code">LBB QUILLS</span>
+          <span class="t-code">COLLECTOR PICK</span>
+          <span class="t-body press-note">"Francesco Rubinato ink sets from Italy—traditional feather quills, collectible pens &amp; pottery tools."</span>
+          <span class="pill-ok t-code">ITALY INK</span>
+        </div>
+        <div class="press-row">
+          <span class="t-code">JUSTDIAL</span>
+          <span class="t-code">4.2 ★ (405 RATINGS)</span>
+          <span class="t-body press-note">"Amazing premium product range of Artist and pen collection especially Waterman. Love it." — Anshuman (2025)</span>
+          <span class="pill-ok t-code">VERIFIED</span>
+        </div>
+        <div class="press-row">
+          <span class="t-code">CASIO INDIA</span>
+          <span class="t-code">AUTHORIZED DEALER</span>
+          <span class="t-body press-note">Official Casio Scientific &amp; Desk Calculator retail partner in DLF Phase 1, Gurugram.</span>
+          <span class="pill-ok t-code">0124-4052738</span>
+        </div>
+        <div class="press-row">
+          <span class="t-code">r/GURGAON</span>
+          <span class="t-code">COMMUNITY PICK (2026)</span>
+          <span class="t-body press-note">"Elite Stores Stationers in Arjun Marg Market has a comprehensive collection."</span>
+          <span class="pill-ok t-code">MAR 2026</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         05 — ABOUT & STORE SPEC + 06 — PROCESS METER
+         ===================================================================== -->
+    <section class="sheet-section" id="about">
+      <div class="section-head reveal">
+        <div>
+          <div class="t-code" style="opacity:0.7;">SECTION 05 &amp; 06 · STORE PROFILE &amp; FULFILLMENT</div>
+          <h2 class="t-section">ARJUN MARG BENCHMARK SINCE 2016</h2>
+        </div>
+        <div class="t-code">PROPRIETOR: V. GAUBA</div>
+      </div>
+
+      <div class="split-grid">
+        <div class="hero-card reveal">
+          <div class="t-code" style="opacity:0.7;">[05] ABOUT THE STORE</div>
+          <h3 class="t-section" style="margin-top:8px;">ORGANIZED AISLES, CURATED IMPORTS &amp; HONEST PRICING</h3>
+          <p class="t-body" style="margin-top:12px;">
+            Located at C-104 &amp; C-105 inside The Shopping Mall on Arjun Marg (Sector 26A, DLF Phase 1), Elite Stores Stationers bridges neighborhood convenience with hard-to-find studio materials—from ₹30 handmade craft sheets to Italian calligraphy quills, office registers, and bulk PU foam supplies.
+          </p>
+          <p class="t-body" style="margin-top:10px;">
+            Known by regulars for helpful staff, quick item retrieval, and courteous volume discounts for schools, studios, and corporate offices across Gurugram and Delhi NCR.
+          </p>
+        </div>
+
+        <div class="terminal-card reveal">
+          <div class="t-code" style="opacity:0.7;">TERMINAL · STORE MANIFEST</div>
+          <pre class="t-code" style="margin-top:12px; white-space:pre-wrap; line-height:1.95;">
+&gt; LOCATE "ELITE STORES" --DLF-PH1
+  UNIT     : C-104 &amp; C-105, THE SHOPPING MALL
+  ROAD     : ARJUN MARG, BLOCK E, SEC 26A
+  CITY     : GURUGRAM, HARYANA 122002
+  METRO    : SIKANDARPUR (YELLOW / RAPID)
+  PRIMARY  : +91 96256 14919
+  DESK     : +91 98112 35976 / 0124-4052738
+  PAYMENTS : CARDS · UPI · WALLETS · CASH
+  STATUS   : READY FOR WALK-IN &amp; BULK ORDERS</pre>
+        </div>
+      </div>
+
+      <div class="process-wrap reveal">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+          <span class="t-code">[06] HOW WE FULFILL ORDERS &amp; STUDIO LISTS</span>
+          <span class="pill-filled t-code" id="processPct">STAGE 01 · 25%</span>
+        </div>
+
+        <div class="meter-track">
+          <div class="meter-fill" id="meterFill"></div>
+        </div>
+
+        <div class="process-steps">
+          <button class="process-step is-active" onclick="setProcess(1)">
+            <div class="t-code">01 · LIST / CALL</div>
+            <p class="t-body" style="margin-top:6px;">Drop in at C-104/105 or call +91 96256 14919 with your supply list.</p>
+          </button>
+          <button class="process-step" onclick="setProcess(2)">
+            <div class="t-code">02 · AISLE CHECK</div>
+            <p class="t-body" style="margin-top:6px;">Staff confirms exact shade, GSM paper weight, nib size, or Casio model.</p>
+          </button>
+          <button class="process-step" onclick="setProcess(3)">
+            <div class="t-code">03 · BUNDLE &amp; QUOTE</div>
+            <p class="t-body" style="margin-top:6px;">Ask for student, artist, or office volume pricing on multi-item sets.</p>
+          </button>
+          <button class="process-step" onclick="setProcess(4)">
+            <div class="t-code">04 · PICKUP / PACK</div>
+            <p class="t-body" style="margin-top:6px;">Packed safely with cards, UPI, and GST invoicing available at counter.</p>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         08 — INTERACTIVE LABEL GUN MINI-GAME (FORM ESS-QC-003)
+         ===================================================================== -->
+    <section class="sheet-section" id="label-gun">
+      <div class="section-head reveal">
+        <div>
+          <div class="t-code" style="opacity:0.7;">SECTION 08 · FORM ESS-QC-003</div>
+          <h2 class="t-section">STOCK-ROOM LABEL GUN CHALLENGE</h2>
+        </div>
+        <div class="t-code">15 SECONDS · 30 LABELS · PRINT QC DESK PASS</div>
+      </div>
+
+      <div class="qc-box reveal">
+        <div class="qc-hud t-code">
+          <div style="display:flex; gap:14px; flex-wrap:wrap;">
+            <span>QC POINT · <strong id="qcTimer">15S</strong></span>
+            <span>ROLL <strong id="qcRoll">30/30</strong></span>
+            <span>SCORE <strong id="qcScore">000</strong></span>
+          </div>
+          <button class="btn btn-primary" id="startQcBtn">▸ START LABEL GUN</button>
+        </div>
+
+        <div class="qc-arena" id="qcArena">
+          <div class="t-code" id="qcPrompt" style="position:absolute; inset:0; display:flex; align-items:center; justify-content:center; text-align:center; padding:18px;">
+            CLICK "START LABEL GUN" — TAG AS MANY STATIONERY ITEMS AS YOU CAN IN 15 SECONDS.
+          </div>
+        </div>
+
+        <div class="qc-ticket" id="qcTicket">
+          <div>
+            <div class="t-code">QC TICKET · ELITE DESK PASS</div>
+            <div class="t-section" id="qcTicketResult" style="margin-top:4px;">SCORE 000 · PAPER TIER</div>
+            <div class="t-body" style="margin-top:4px;">Show this screen at C-104/105 Arjun Marg when browsing handmade paper &amp; art pens!</div>
+          </div>
+          <span class="pill-filled t-code" id="qcTierBadge">APPROVED · OK</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         09 — ORDER FORM & ESS PRESS LIVE RECEIPT GENERATOR
+         ===================================================================== -->
+    <section class="sheet-section" id="order">
+      <div class="section-head reveal">
+        <div>
+          <div class="t-code" style="opacity:0.7;">SECTION 09 · ORDER FORM ESS—2026 &amp; ESS PRESS</div>
+          <h2 class="t-section">REQUEST STOCK OR PRINT YOUR STORE SLIP</h2>
+        </div>
+        <div class="t-code">DIRECT PHONE &amp; PNG RECEIPT</div>
+      </div>
+
+      <div class="order-grid">
+        <!-- ORDER FORM -->
+        <div class="order-card reveal">
+          <div class="t-code">ORDER FORM · ESS—2026</div>
+          <div class="t-code" style="margin-top:14px; opacity:0.75;">I NEED:</div>
+          <div class="pill-group t-code" id="needPills">
+            <button class="choice-pill is-selected" data-val="FINE ART & CANVASES">[A] ART &amp; CANVASES</button>
+            <button class="choice-pill" data-val="QUILLS & GIFT PENS">[B] QUILLS &amp; PENS</button>
+            <button class="choice-pill" data-val="OFFICE & BULK SUPPLIES">[C] OFFICE &amp; BULK</button>
+            <button class="choice-pill" data-val="SCHOOL & CRAFT LIST">[D] SCHOOL &amp; CRAFT</button>
+          </div>
+
+          <label class="t-code" for="orderInput" style="display:block; margin-bottom:6px;">ITEM LIST / BRAND / QUANTITY</label>
+          <input id="orderInput" class="sheet-input" type="text" value="10x Handmade Paper Sheets, 1x Waterman Fountain Pen, Acrylic Paint Set" />
+
+          <div class="t-code" style="padding:10px; border:1px solid var(--rule); background:var(--paper); margin-bottom:14px;" id="orderOutput">
+            OUTPUT: CALL +91 96256 14919 WITH SPEC [FINE ART &amp; CANVASES] — C-104/105 ARJUN MARG
+          </div>
+
+          <div style="display:flex; flex-wrap:wrap; gap:9px;" class="t-code">
+            <button class="btn btn-primary btn-square" id="copyPhoneBtn">COPY +91 96256 14919</button>
+            <a href="tel:+919625614919" class="btn btn-outline btn-square">DIAL STORE NOW ↗</a>
+            <a href="https://maps.google.com/?q=Elite+Stores+Stationers+DLF+Phase+1+Gurugram" target="_blank" rel="noopener" class="btn btn-outline btn-square">OPEN MAPS ↗</a>
+          </div>
+        </div>
+
+        <!-- ESS PRESS LIVE RECEIPT -->
+        <div class="press-card reveal" id="press-card">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <span class="t-code">ESS PRESS · YOUR STORE SLIP</span>
+            <span class="pill-ok t-code" id="timeOnSheet">00M 00S</span>
+          </div>
+
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:9px; margin-top:12px;">
+            <div>
+              <label class="t-code" for="visitorName">YOUR NAME</label>
+              <input id="visitorName" class="sheet-input" type="text" placeholder="e.g. AANYA" value="CREATIVE VISITOR" />
+            </div>
+            <div>
+              <label class="t-code" for="visitorRole">CRAFT / ROLE</label>
+              <input id="visitorRole" class="sheet-input" type="text" placeholder="e.g. ILLUSTRATOR" value="ARTIST / DESIGNER" />
+            </div>
+          </div>
+
+          <div class="receipt-preview" id="receiptBox">
+            <div style="display:flex; justify-content:space-between;" class="t-code">
+              <span>ELITE STORES · DLF PH-1</span>
+              <span id="receiptDate">ESS—2026</span>
+            </div>
+            <div class="t-section" id="receiptHeadline" style="margin-top:8px;">VISITOR: CREATIVE VISITOR</div>
+            <div class="t-code" id="receiptStats" style="margin-top:4px; opacity:0.8;">
+              READ 00% · SHELVES 00/06 · ROLE: ARTIST / DESIGNER
+            </div>
+            <div class="receipt-barcode" id="receiptBarcode"></div>
+            <div class="t-body" id="receiptDiagnosis">
+              RECOMMENDED AISLE: Handmade Paper (₹30+) &amp; Francesco Rubinato Feather Quill Set — Ask at C-104/105 counter.
+            </div>
+          </div>
+
+          <div style="margin-top:14px; display:flex; gap:9px; flex-wrap:wrap;" class="t-code">
+            <button class="btn btn-primary" id="savePngBtn">SAVE SLIP PNG ↓</button>
+            <button class="btn btn-outline" id="regenSlipBtn">REFRESH PATTERN ↻</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="sheet-container">
+      <div class="footer-grid t-code">
+        <div class="footer-col">
+          <h4>VISIT &amp; CALL</h4>
+          <ul class="footer-list t-body">
+            <li>C-104 &amp; C-105, The Shopping Mall</li>
+            <li>Arjun Marg, Block E, DLF Phase 1</li>
+            <li>Sector 26A, Gurugram 122002</li>
+            <li><a href="tel:+919625614919">+91 96256 14919</a> · <a href="tel:+919811235976">+91 98112 35976</a></li>
+            <li><a href="tel:01244052738">0124-4052738</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>THE SHEET</h4>
+          <ul class="footer-list">
+            <li><a href="#departments">01 DEPARTMENTS</a></li>
+            <li><a href="#catalogue">03 SHELVES &amp; PHOTOS</a></li>
+            <li><a href="#press">04 PRESS &amp; RATINGS</a></li>
+            <li><a href="#about">05 STORE MANIFEST</a></li>
+            <li><a href="#label-gun">08 LABEL GUN</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>BRANDS STOCKED</h4>
+          <ul class="footer-list t-body">
+            <li>Waterman · Francesco Rubinato</li>
+            <li>Casio · Faber-Castell · Staedtler</li>
+            <li>Maped · Kangaro · Kores · Cricut</li>
+            <li>Classmate · Avery Dennison · Tesa</li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>ELSEWHERE</h4>
+          <ul class="footer-list">
+            <li><a href="https://maps.google.com/?q=Elite+Stores+Stationers+DLF+Phase+1+Gurugram" target="_blank" rel="noopener">GOOGLE MAPS ↗</a></li>
+            <li><a href="https://www.justdial.com" target="_blank" rel="noopener">JUSTDIAL 4.2★ ↗</a></li>
+            <li><a href="https://lbb.in" target="_blank" rel="noopener">LBB DELHI NCR ↗</a></li>
+            <li><a href="https://magicpin.in" target="_blank" rel="noopener">MAGICPIN ↗</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom t-code">
+        <span>ELITE STORES STATIONERS · GST 06AHIPG3040P1ZA · ARJUN MARG, GURUGRAM</span>
+        <button class="btn btn-outline" id="topBtn">TOP ↑</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- SLIDE-OVER DOSSIER DRAWER (PER-CATEGORY INK SHIFT) -->
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+  <aside class="sheet-drawer" id="sheetDrawer" aria-hidden="true">
+    <div class="drawer-top t-code">
+      <span id="drawerSheetCode">SHEET 03.01 · INK NAVY</span>
+      <button class="btn btn-outline" id="closeDrawerBtn">CLOSE ×</button>
+    </div>
+
+    <div id="drawerBody">
+      <!-- Populated dynamically -->
+    </div>
+
+    <div class="drawer-nav t-code">
+      <button class="btn btn-outline" id="prevSheetBtn">← PREV SHEET</button>
+      <button class="btn btn-outline" id="nextSheetBtn">NEXT SHEET →</button>
+    </div>
+  </aside>
+
+  <!-- Lenis Smooth Scroll -->
+  <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js"></script>
+
+  <script>
+    /* ========================================================================
+       DATA: 6 CATALOGUE SHEETS WITH REAL VERIFIED IMAGES & INK THEMES
+       ======================================================================== */
+    const SHEETS = [
+      {
+        code: "SHEET 03.01",
+        inkName: "INK ULTRAMARINE",
+        ink: "#1B3B8C",
+        field: "#254BB2",
+        rule: "rgba(37, 75, 178, 0.25)",
+        title: "FINE ART PAINTS, EASELS & STRETCHED CANVASES",
+        tag: "STUDIO & CANVAS",
+        brands: "Faber-Castell · Staedtler · Abro · Camlin",
+        img: "https://imgstaticcontent.lbb.in/lbbnew/wp-content/uploads/sites/1/2016/07/050716_elite.jpg",
+        fallback: "https://lh3.googleusercontent.com/f8rVAK7BNPbOzrWDwHkUu_4RMkVN1b-wUcCNFqSbLB9E343uG1JKgLP-LE30EaI-1olQa3wjt98mmz_BtjPr4Yw9gvjGkbjcUpG9ylKs1Q=w1600-rw",
+        fig: "FIG. 01 — AISLES OF PAINTS, BRUSHES & CANVASES AT ELITE STORES",
+        task: "Equip hobbyists, architecture students, and working studio artists in Gurugram with reliable fine art mediums without crossing into Delhi.",
+        idea: "Wall-to-wall organized racks holding canvases in multiple dimensions, wooden table & floor easels, acrylic/oil/watercolor tubes, and pottery tools.",
+        specs: ["CANVASES IN ALL SIZES", "ACRYLICS & OILS", "POTTERY & SCULPT TOOLS"],
+        metrics: [
+          { k: "CATEGORY", v: "FINE ART" },
+          { k: "AVAILABILITY", v: "IN-STORE" },
+          { k: "AISLE", v: "MAIN WALL" }
+        ]
+      },
+      {
+        code: "SHEET 03.02",
+        inkName: "INK MAGENTA",
+        ink: "#9E1B52",
+        field: "#BA2663",
+        rule: "rgba(186, 38, 99, 0.25)",
+        title: "FRANCESCO RUBINATO QUILLS & WATERMAN PENS",
+        tag: "COLLECTIBLE PENS",
+        brands: "Francesco Rubinato · Waterman · Pilot · Parker",
+        img: "https://imgmediagumlet.lbb.in/media/2017/06/594cf38036fe1e38211cfc54_57932b4ad82c20852186ec7c_1498215296497.jpg?w=1200&h=628&fill=blur&fit=fill",
+        fallback: "https://imgstaticcontent.lbb.in/lbbnew/wp-content/uploads/sites/1/2016/07/230716_Pencils-Stationery.jpg",
+        fig: "FIG. 02 — ITALIAN FEATHER QUILLS & BOTTLED INK SETS FEATURED BY LBB",
+        task: "Curate heirloom-grade writing instruments and thoughtful creative gifts for collectors and calligraphy enthusiasts.",
+        idea: "Import-grade traditional feather quills paired with glass inkwells alongside Waterman fountain/rollerball pens and gift-boxed metal pens.",
+        specs: ["ITALIAN QUILL SETS", "WATERMAN COLLECTION", "CALLIGRAPHY NIBS"],
+        metrics: [
+          { k: "ORIGIN", v: "ITALY / FRANCE" },
+          { k: "GIFT READY", v: "BOXED" },
+          { k: "REVIEW", v: "5.0 ★" }
+        ]
+      },
+      {
+        code: "SHEET 03.03",
+        inkName: "INK FOREST",
+        ink: "#1E5B3A",
+        field: "#28754B",
+        rule: "rgba(40, 117, 75, 0.25)",
+        title: "HANDMADE PAPER & LEATHER-BOUND DIARIES",
+        tag: "PAPER ARCHIVE",
+        brands: "Artisan Handmade · Leather Journals · Ivory Card",
+        img: "https://lh3.googleusercontent.com/Xj9tBDytabwsyJ26pjw5IznGvSsx9P2dxWF5Ugm_9EmD9rCmFbIW41n4CkSEhz1qd5k-WJTSGgHR9vYJ6BCG7ZZZFCU=w1600-rw",
+        fallback: "https://images.jdmagicbox.com/v2/comp/gurgaon/89/011pf015989/catalogue/elite-store-stationers-dlf-city-phase-1-gurgaon-stationery-shops-2xla51i.jpg",
+        fig: "FIG. 03 — ELITE STORES STATIONERS PAPER & NOTEBOOK RACKS, DLF PHASE 1",
+        task: "Supply textured craft sheets, invitation stocks, and tactile writing journals at accessible prices.",
+        idea: "Dedicated stacks of handmade paper starting at ₹30 alongside thick-GSM leather-bound diaries, sketchpads, and A4/A5 notebooks.",
+        specs: ["HANDMADE PAPER ₹30+", "LEATHER DIARIES", "IVORY & ART CARD"],
+        metrics: [
+          { k: "STARTS AT", v: "₹30 / SHEET" },
+          { k: "TEXTURES", v: "25+ TYPES" },
+          { k: "BINDING", v: "LEATHER / HARD" }
+        ]
+      },
+      {
+        code: "SHEET 03.04",
+        inkName: "INK NAVY",
+        ink: "#1D3557",
+        field: "#2A4B7C",
+        rule: "rgba(42, 75, 124, 0.25)",
+        title: "CORPORATE REGISTERS, FILES, CASIO & PU FOAM",
+        tag: "OFFICE & BULK",
+        brands: "Casio · Oddy · Kangaro · Kores · Avery Dennison",
+        img: "https://servicescorpo.com/ad-images/2023/10/1697558889_1.jpg",
+        fallback: "https://lh3.googleusercontent.com/f8rVAK7BNPbOzrWDwHkUu_4RMkVN1b-wUcCNFqSbLB9E343uG1JKgLP-LE30EaI-1olQa3wjt98mmz_BtjPr4Yw9gvjGkbjcUpG9ylKs1Q=w1600-rw",
+        fig: "FIG. 04 — OFFICE STATIONERY, REGISTERS & AUTHORIZED CASIO COUNTER",
+        task: "Support DLF Cyber City & Phase 1 offices, clinics, and commercial teams with daily consumables and GST billing.",
+        idea: "Authorized Casio calculator stock paired with account books, attendance registers, whiteboards, envelopes, and flexible PU foam sheets.",
+        specs: ["CASIO CALCULATORS", "GST BILLING READY", "PU FOAM & ENVELOPES"],
+        metrics: [
+          { k: "GST REG", v: "2017" },
+          { k: "BULK", v: "DISCOUNTED" },
+          { k: "INVOICE", v: "AVAILABLE" }
+        ]
+      },
+      {
+        code: "SHEET 03.05",
+        inkName: "INK ORANGE",
+        ink: "#B84214",
+        field: "#D14F1B",
+        rule: "rgba(209, 79, 27, 0.25)",
+        title: "DIY CRAFT, CRICUT, SCHOOL KITS & PUZZLES",
+        tag: "CRAFT & KIDS",
+        brands: "Cricut · Maped · Classmate · Sanrio · Miniso",
+        img: "https://imgmediagumlet.lbb.in/media/2018/07/5b3cd3a387936c5956977c1a_1530712995838.jpg?w=1200&h=628&fill=blur&fit=fill",
+        fallback: "https://imgstaticcontent.lbb.in/lbbnew/wp-content/uploads/sites/1/2016/07/230716_Pencils-Stationery.jpg",
+        fig: "FIG. 05 — DIY CRAFT SUPPLIES & CREATIVE KITS AT ARJUN MARG",
+        task: "Keep students, parents, and weekend makers stocked for school projects, scrapbooking, and holiday craft sessions.",
+        idea: "Curate specialty glues for different surfaces, tape dispensers, flash cards, Cricut craft essentials, puzzles, and adult colouring therapy books.",
+        specs: ["SURFACE GLUES & TAPES", "CRICUT & SCRAPBOOK", "SCHOOL ESSENTIALS"],
+        metrics: [
+          { k: "AGE RANGE", v: "KIDS–PRO" },
+          { k: "GIFTS", v: "CURATED" },
+          { k: "METRO", v: "SIKANDARPUR" }
+        ]
+      },
+      {
+        code: "SHEET 03.06",
+        inkName: "INK VIOLET",
+        ink: "#4E2A84",
+        field: "#673AB7",
+        rule: "rgba(103, 58, 183, 0.25)",
+        title: "20+ AUTHORIZED & IMPORTED STATIONERY BRANDS",
+        tag: "BRAND INDEX",
+        brands: "Casio · Waterman · Staedtler · Faber-Castell · Tesa",
+        img: "https://images.jdmagicbox.com/v2/comp/gurgaon/89/011pf015989/catalogue/elite-store-stationers-dlf-city-phase-1-gurgaon-stationery-shops-2xla51i.jpg",
+        fallback: "https://im.whatshot.in/img/2020/May/elite-1589496893.jpg?w=375&h=375&q=60&wp=1",
+        fig: "FIG. 06 — VERIFIED CATALOGUE & BRAND DISPLAY AT C-104/105",
+        task: "Eliminate multi-store trips across Gurgaon by stocking trusted everyday and specialist brands in one compact market location.",
+        idea: "Maintain deep fast-moving inventory across 20+ labels—from Saint-Gobain and WorldOne to Sanrio and Francesco Rubinato.",
+        specs: ["AUTHENTIC STOCK", "20+ BRAND LABELS", "ASK FOR DISCOUNTS"],
+        metrics: [
+          { k: "BRANDS", v: "20+" },
+          { k: "RATINGS", v: "4.3 ★" },
+          { k: "EST.", v: "2016" }
+        ]
+      }
+    ];
+
+    /* ========================================================================
+       WEB AUDIO SYNTHESIS (Zero external audio dependencies)
+       ======================================================================== */
+    let soundEnabled = false;
+    let audioCtx = null;
+
+    function playClick(freq = 640, dur = 0.035, type = "square") {
+      if (!soundEnabled) return;
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        if (audioCtx.state === "suspended") audioCtx.resume();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(freq * 0.45, audioCtx.currentTime + dur);
+        gain.gain.setValueAtTime(0.06, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + dur);
+      } catch (_) {}
+    }
+
+    const soundGate = document.getElementById("soundGate");
+    const soundToggleBtn = document.getElementById("soundToggleBtn");
+
+    function updateSoundUI() {
+      soundToggleBtn.textContent = soundEnabled ? "SOUND ON" : "SOUND OFF";
+      soundToggleBtn.classList.toggle("btn-primary", soundEnabled);
+      soundToggleBtn.classList.toggle("btn-outline", !soundEnabled);
+    }
+
+    document.getElementById("enterSoundBtn").addEventListener("click", () => {
+      soundEnabled = true;
+      updateSoundUI();
+      playClick(760, 0.05, "triangle");
+      soundGate.classList.add("is-hidden");
+    });
+
+    document.getElementById("enterSilentBtn").addEventListener("click", () => {
+      soundEnabled = false;
+      updateSoundUI();
+      soundGate.classList.add("is-hidden");
+    });
+
+    soundToggleBtn.addEventListener("click", () => {
+      soundEnabled = !soundEnabled;
+      updateSoundUI();
+      if (soundEnabled) playClick(720, 0.04);
+    });
+
+    /* ========================================================================
+       LENIS SMOOTH SCROLL + SCROLL PROGRESS & INK COUNTER
+       ======================================================================== */
+    let lenis = null;
+    if (typeof Lenis !== "undefined" && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      lenis = new Lenis({ duration: 1.05, smoothWheel: true });
+      function raf(time) {
+        lenis.raf(time);
+        requestAnimationFrame(raf);
+      }
+      requestAnimationFrame(raf);
+    }
+
+    document.getElementById("topBtn").addEventListener("click", () => {
+      playClick(520, 0.04);
+      if (lenis) lenis.scrollTo(0);
+      else window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    const siteHeader = document.getElementById("siteHeader");
+    const inkCounter = document.getElementById("inkCounter");
+    let currentReadPct = 0;
+
+    window.addEventListener("scroll", () => {
+      const y = window.scrollY;
+      siteHeader.classList.toggle("is-scrolled", y > 24);
+      const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      currentReadPct = Math.min(100, Math.round((y / maxScroll) * 100));
+      inkCounter.textContent = `INK ${String(currentReadPct).padStart(2, "0")}%`;
+      updateReceipt();
+    }, { passive: true });
+
+    /* Scroll Reveal Observer */
+    const revealEls = document.querySelectorAll(".reveal");
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.08 });
+    revealEls.forEach((el) => observer.observe(el));
+
+    /* ========================================================================
+       INTERACTIVE RUB / STAMP HERO PHOTO
+       ======================================================================== */
+    const rubStage = document.getElementById("rubStage");
+    const rubStatus = document.getElementById("rubStatus");
+    const stampCountBadge = document.getElementById("stampCountBadge");
+    const stampWords = ["₹30+", "ELITE", "DLF-01", "ART OK", "QUILL", "CASIO"];
+    let stampClicks = 0;
+
+    rubStage.addEventListener("click", (e) => {
+      const rect = rubStage.getBoundingClientRect();
+      const x = e.clientX ? ((e.clientX - rect.left) / rect.width) * 100 : 50;
+      const y = e.clientY ? ((e.clientY - rect.top) / rect.height) * 100 : 50;
+
+      stampClicks++;
+      playClick(880, 0.03, "square");
+
+      const badge = document.createElement("span");
+      badge.className = "stamp-mark t-code";
+      badge.style.left = `${Math.min(88, Math.max(12, x))}%`;
+      badge.style.top = `${Math.min(82, Math.max(16, y))}%`;
+      badge.style.setProperty("--rot", `${(Math.random() * 18 - 9).toFixed(1)}deg`);
+      badge.textContent = stampWords[stampClicks % stampWords.length];
+      rubStage.appendChild(badge);
+
+      stampCountBadge.textContent = `${stampClicks} STAMPS`;
+      if (stampClicks >= 3) {
+        rubStage.classList.remove("is-inked");
+        rubStage.classList.add("is-revealed");
+        rubStatus.textContent = "FULL COLOR REVEALED · CLICK TO STAMP";
+      }
+    });
+
+    /* ========================================================================
+       03 — POPULATE CATALOGUE LIST & PHOTO GALLERY + SLIDE-OVER DRAWER
+       ======================================================================== */
+    const workList = document.getElementById("workList");
+    const figGallery = document.getElementById("figGallery");
+    const viewedSet = new Set();
+    const viewedCounter = document.getElementById("viewedCounter");
+
+    SHEETS.forEach((s, idx) => {
+      const row = document.createElement("div");
+      row.className = "work-row";
+      row.innerHTML = `
+        <span class="t-code" style="opacity:0.7;">[0${idx + 1}]</span>
+        <div>
+          <div class="t-section">${s.title}</div>
+          <div class="t-code" style="opacity:0.7;">${s.code} · ${s.inkName}</div>
+        </div>
+        <div class="t-body work-brands">${s.brands}</div>
+        <img class="work-thumb-inline" src="${s.img}" alt="${s.title}" onerror="this.src='${s.fallback}'" />
+        <span class="t-code" style="text-align:right;">OPEN ↗</span>
+      `;
+      row.addEventListener("click", () => openDrawer(idx));
+      workList.appendChild(row);
+
+      const card = document.createElement("article");
+      card.className = "fig-card reveal";
+      card.innerHTML = `
+        <div class="fig-header t-code">
+          <span>${s.code}</span>
+          <span class="pill-ok">${s.tag}</span>
+        </div>
+        <div class="fig-card-img-wrap">
+          <img src="${s.img}" alt="${s.fig}" onerror="this.src='${s.fallback}'" />
+        </div>
+        <div class="t-code" style="margin-top:10px; opacity:0.85;">${s.fig}</div>
+      `;
+      card.addEventListener("click", () => openDrawer(idx));
+      figGallery.appendChild(card);
+      observer.observe(card);
+    });
+
+    /* Slide-over drawer logic with dynamic per-sheet INK switching */
+    const drawer = document.getElementById("sheetDrawer");
+    const backdrop = document.getElementById("drawerBackdrop");
+    const drawerBody = document.getElementById("drawerBody");
+    const drawerSheetCode = document.getElementById("drawerSheetCode");
+    let activeSheetIdx = 0;
+
+    function openDrawer(idx) {
+      activeSheetIdx = (idx + SHEETS.length) % SHEETS.length;
+      const s = SHEETS[activeSheetIdx];
+      viewedSet.add(activeSheetIdx);
+      viewedCounter.textContent = `VIEWED ${String(viewedSet.size).padStart(2, "0")}/06 SHEETS · INK SHIFT ENABLED`;
+      updateReceipt();
+
+      playClick(620, 0.04, "triangle");
+
+      drawer.style.setProperty("--sheet-ink", s.ink);
+      drawer.style.setProperty("--sheet-field", s.field);
+      drawer.style.setProperty("--sheet-rule", s.rule);
+
+      drawerSheetCode.textContent = `${s.code} · ${s.inkName}`;
+      drawerBody.innerHTML = `
+        <div class="t-code" style="opacity:0.75;">${s.tag}</div>
+        <h2 class="t-display" style="margin-top:6px;">${s.title}</h2>
+
+        <img class="drawer-img" src="${s.img}" alt="${s.fig}" onerror="this.src='${s.fallback}'" />
+        <div class="t-code" style="opacity:0.75; margin-bottom:14px;">${s.fig}</div>
+
+        <div class="drawer-metrics t-code">
+          ${s.metrics.map(m => `
+            <div class="drawer-metric-cell">
+              <div style="opacity:0.65;">${m.k}</div>
+              <strong style="font-size:13px;">${m.v}</strong>
+            </div>
+          `).join("")}
+        </div>
+
+        <div style="margin-top:14px;">
+          <div class="t-code">[01] PURPOSE</div>
+          <p class="t-body" style="margin-top:4px;">${s.task}</p>
+        </div>
+
+        <div style="margin-top:14px;">
+          <div class="t-code">[02] CURATION</div>
+          <p class="t-body" style="margin-top:4px;">${s.idea}</p>
+        </div>
+
+        <div style="margin-top:14px;">
+          <div class="t-code">[03] IN THIS AISLE</div>
+          <div style="display:flex; flex-wrap:wrap; gap:7px; margin-top:8px;">
+            ${s.specs.map(sp => `<span class="t-code" style="padding:3px 8px; border:1px solid var(--sheet-rule);">${sp}</span>`).join("")}
+          </div>
+          <div class="t-body" style="margin-top:10px;"><strong>Brands:</strong> ${s.brands}</div>
+        </div>
+      `;
+
+      drawer.classList.add("is-open");
+      backdrop.classList.add("is-open");
+      drawer.setAttribute("aria-hidden", "false");
+    }
+
+    function closeDrawer() {
+      playClick(420, 0.03);
+      drawer.classList.remove("is-open");
+      backdrop.classList.remove("is-open");
+      drawer.setAttribute("aria-hidden", "true");
+    }
+
+    document.getElementById("closeDrawerBtn").addEventListener("click", closeDrawer);
+    backdrop.addEventListener("click", closeDrawer);
+    document.getElementById("prevSheetBtn").addEventListener("click", () => openDrawer(activeSheetIdx - 1));
+    document.getElementById("nextSheetBtn").addEventListener("click", () => openDrawer(activeSheetIdx + 1));
+
+    /* ========================================================================
+       06 — PROCESS METER
+       ======================================================================== */
+    function setProcess(step) {
+      playClick(540 + step * 60, 0.035);
+      document.getElementById("meterFill").style.width = `${step * 25}%`;
+      document.getElementById("processPct").textContent = `STAGE 0${step} · ${step * 25}%`;
+      document.querySelectorAll(".process-step").forEach((el, i) => {
+        el.classList.toggle("is-active", i + 1 === step);
+      });
+    }
+
+    /* ========================================================================
+       08 — LABEL GUN MINI-GAME (FORM ESS-QC-003)
+       ======================================================================== */
+    const qcArena = document.getElementById("qcArena");
+    const qcTimerEl = document.getElementById("qcTimer");
+    const qcRollEl = document.getElementById("qcRoll");
+    const qcScoreEl = document.getElementById("qcScore");
+    const qcTicket = document.getElementById("qcTicket");
+    const qcTicketResult = document.getElementById("qcTicketResult");
+    const qcTierBadge = document.getElementById("qcTierBadge");
+    const startQcBtn = document.getElementById("startQcBtn");
+    const qcLabels = ["QUILL PEN", "₹30 SHEET", "CANVAS", "WATERMAN", "CASIO", "DIARY", "ACRYLICS"];
+
+    let qcInterval = null;
+    let qcTimeLeft = 15;
+    let qcRoll = 30;
+    let qcScore = 0;
+
+    function spawnQcTarget() {
+      if (qcRoll <= 0 || qcTimeLeft <= 0) return;
+      qcArena.querySelectorAll(".qc-target").forEach(n => n.remove());
+      const btn = document.createElement("button");
+      btn.className = "qc-target t-code";
+      btn.style.left = `${14 + Math.random() * 72}%`;
+      btn.style.top = `${18 + Math.random() * 64}%`;
+      btn.textContent = `TAG: ${qcLabels[Math.floor(Math.random() * qcLabels.length)]}`;
+      btn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        playClick(920, 0.03, "square");
+        qcScore += 15;
+        qcRoll = Math.max(0, qcRoll - 1);
+        qcScoreEl.textContent = String(qcScore).padStart(3, "0");
+        qcRollEl.textContent = `${String(qcRoll).padStart(2, "0")}/30`;
+        if (qcRoll <= 0) finishQcGame();
+        else spawnQcTarget();
+      });
+      qcArena.appendChild(btn);
+    }
+
+    function finishQcGame() {
+      clearInterval(qcInterval);
+      qcInterval = null;
+      qcArena.querySelectorAll(".qc-target").forEach(n => n.remove());
+      const tier = qcScore >= 180 ? "BLACK ARCHIVE TIER" : qcScore >= 105 ? "RED INK TIER" : "HANDMADE PAPER TIER";
+      qcTicketResult.textContent = `SCORE ${String(qcScore).padStart(3, "0")} · ${tier}`;
+      qcTierBadge.textContent = `${tier.split(" ")[0]} · OK`;
+      qcTicket.classList.add("is-shown");
+      startQcBtn.textContent = "↻ PLAY AGAIN";
+    }
+
+    startQcBtn.addEventListener("click", () => {
+      clearInterval(qcInterval);
+      qcTimeLeft = 15;
+      qcRoll = 30;
+      qcScore = 0;
+      qcTimerEl.textContent = "15S";
+      qcRollEl.textContent = "30/30";
+      qcScoreEl.textContent = "000";
+      qcTicket.classList.remove("is-shown");
+      const prompt = document.getElementById("qcPrompt");
+      if (prompt) prompt.style.display = "none";
+
+      playClick(700, 0.05);
+      spawnQcTarget();
+
+      qcInterval = setInterval(() => {
+        qcTimeLeft--;
+        qcTimerEl.textContent = `${String(qcTimeLeft).padStart(2, "0")}S`;
+        if (qcTimeLeft <= 0) finishQcGame();
+      }, 1000);
+    });
+
+    /* ========================================================================
+       09 — ORDER FORM & ESS PRESS RECEIPT GENERATOR (+ SAVE PNG)
+       ======================================================================== */
+    let selectedNeed = "FINE ART & CANVASES";
+    const needPills = document.getElementById("needPills");
+    const orderInput = document.getElementById("orderInput");
+    const orderOutput = document.getElementById("orderOutput");
+
+    function updateOrderSummary() {
+      const txt = orderInput.value.trim() || "STATIONERY LIST";
+      orderOutput.textContent = `OUTPUT: CALL +91 96256 14919 WITH [${selectedNeed}] — "${txt.toUpperCase()}" · C-104/105 ARJUN MARG`;
+    }
+
+    needPills.addEventListener("click", (e) => {
+      const pill = e.target.closest(".choice-pill");
+      if (!pill) return;
+      playClick(680, 0.03);
+      selectedNeed = pill.dataset.val;
+      needPills.querySelectorAll(".choice-pill").forEach(p => p.classList.remove("is-selected"));
+      pill.classList.add("is-selected");
+      updateOrderSummary();
+    });
+
+    orderInput.addEventListener("input", updateOrderSummary);
+
+    document.getElementById("copyPhoneBtn").addEventListener("click", (e) => {
+      playClick(820, 0.04);
+      navigator.clipboard?.writeText("+91 96256 14919");
+      e.target.textContent = "COPIED +91 96256 14919 ✓";
+      setTimeout(() => { e.target.textContent = "COPY +91 96256 14919"; }, 2200);
+    });
+
+    /* ESS PRESS Receipt & PNG Download */
+    const visitorNameInput = document.getElementById("visitorName");
+    const visitorRoleInput = document.getElementById("visitorRole");
+    const receiptHeadline = document.getElementById("receiptHeadline");
+    const receiptStats = document.getElementById("receiptStats");
+    const receiptDiagnosis = document.getElementById("receiptDiagnosis");
+    const receiptBarcode = document.getElementById("receiptBarcode");
+    const timeOnSheetEl = document.getElementById("timeOnSheet");
+
+    const startTime = Date.now();
+    setInterval(() => {
+      const sec = Math.floor((Date.now() - startTime) / 1000);
+      const mm = String(Math.floor(sec / 60)).padStart(2, "0");
+      const ss = String(sec % 60).padStart(2, "0");
+      timeOnSheetEl.textContent = `${mm}M ${ss}S`;
+    }, 1000);
+
+    function drawBarcodePattern(seedStr) {
+      receiptBarcode.innerHTML = "";
+      const seed = seedStr.split("").reduce((a, c) => a + c.charCodeAt(0), 17);
+      for (let i = 0; i < 36; i++) {
+        const bar = document.createElement("div");
+        bar.className = "receipt-bar";
+        const weight = ((seed * (i + 3)) % 5) + 1;
+        bar.style.opacity = weight > 2 ? "0.95" : "0.18";
+        bar.style.flexGrow = String(weight);
+        receiptBarcode.appendChild(bar);
+      }
+    }
+
+    function updateReceipt() {
+      const name = (visitorNameInput.value || "CREATIVE VISITOR").toUpperCase();
+      const role = (visitorRoleInput.value || "ARTIST / DESIGNER").toUpperCase();
+      receiptHeadline.textContent = `VISITOR: ${name}`;
+      receiptStats.textContent = `READ ${String(currentReadPct).padStart(2, "0")}% · SHELVES ${String(viewedSet.size).padStart(2, "0")}/06 · ROLE: ${role}`;
+
+      const rec = role.includes("OFFICE") || role.includes("CORP")
+        ? "RECOMMENDED AISLE: Casio Authorized Counter, Account Registers & Envelopes — Ask for bulk rate at C-104/105."
+        : role.includes("STUDENT") || role.includes("SCHOOL")
+        ? "RECOMMENDED AISLE: Classmate, Faber-Castell, Craft Glues & Handmade Sheets (₹30+) — Arjun Marg."
+        : "RECOMMENDED AISLE: Handmade Paper (₹30+), Stretched Canvases & Francesco Rubinato Italian Quills — C-104/105.";
+
+      receiptDiagnosis.textContent = rec;
+      drawBarcodePattern(name + role);
+    }
+
+    visitorNameInput.addEventListener("input", updateReceipt);
+    visitorRoleInput.addEventListener("input", updateReceipt);
+    document.getElementById("regenSlipBtn").addEventListener("click", () => {
+      playClick(640, 0.04);
+      drawBarcodePattern(String(Math.random()));
+    });
+
+    document.getElementById("savePngBtn").addEventListener("click", () => {
+      playClick(860, 0.05);
+      const canvas = document.createElement("canvas");
+      canvas.width = 760;
+      canvas.height = 460;
+      const ctx = canvas.getContext("2d");
+
+      ctx.fillStyle = "#EBEAE5";
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      ctx.fillStyle = "#F5F3EE";
+      ctx.fillRect(24, 24, canvas.width - 48, canvas.height - 48);
+
+      ctx.strokeStyle = "#D52D29";
+      ctx.lineWidth = 2;
+      ctx.strokeRect(24, 24, canvas.width - 48, canvas.height - 48);
+
+      ctx.fillStyle = "#C8271F";
+      ctx.font = "16px monospace";
+      ctx.fillText("ELITE STORES STATIONERS · C-104/105 ARJUN MARG, DLF PH-1", 48, 68);
+      ctx.fillText("------------------------------------------------------------", 48, 92);
+
+      ctx.font = "22px monospace";
+      ctx.fillText(receiptHeadline.textContent, 48, 140);
+
+      ctx.font = "14px monospace";
+      ctx.fillText(receiptStats.textContent, 48, 178);
+      ctx.fillText(`TIME ON SHEET: ${timeOnSheetEl.textContent}  |  TAG SCORE: ${qcScoreEl.textContent}`, 48, 208);
+
+      /* Barcode */
+      for (let i = 0; i < 48; i++) {
+        ctx.fillStyle = i % 3 === 0 ? "#D52D29" : "#C8271F";
+        const w = ((i * 7 + visitorNameInput.value.length) % 6) + 2;
+        ctx.fillRect(48 + i * 13, 240, w, 54);
+      }
+
+      ctx.fillStyle = "#C8271F";
+      ctx.font = "14px monospace";
+      ctx.fillText(receiptDiagnosis.textContent.slice(0, 68), 48, 336);
+      ctx.fillText(receiptDiagnosis.textContent.slice(68), 48, 360);
+      ctx.fillText("CALL +91 96256 14919 · MON-SUN 10:30-20:30 (TUE 11:15-20:00)", 48, 404);
+
+      const link = document.createElement("a");
+      link.download = "elite-stores-stationers-slip.png";
+      link.href = canvas.toDataURL("image/png");
+      link.click();
+    });
+
+    updateReceipt();
+  </script>
+</body>
+</html>
